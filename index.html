@@ -1,0 +1,657 @@
+Berikut adalah kode HTML/CSS/JS untuk halaman bertema "apk bug" dengan background video, musik, efek visual keren, serta sistem login dan menu utama sesuai permintaan Anda.
+
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>V-HACK VIP | Next Gen Exploit</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', system-ui, -apple-system, 'Impact', 'Arial Black', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            color: #fff;
+            position: relative;
+            background: #000;
+        }
+
+        /* BACKGROUND VIDEO WRAPPER */
+        .bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            filter: brightness(0.35) blur(2px);
+            transform: scale(1.02);
+        }
+
+        /* MUSIC BACKGROUND LAYER */
+        .overlay-music {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 200;
+        }
+
+        /* GLOBAL CONTAINER */
+        .container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            backdrop-filter: blur(4px);
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* CARD GLASS */
+        .glass-card {
+            background: rgba(10, 10, 20, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,0,255,0.2);
+            width: 100%;
+            max-width: 550px;
+            padding: 30px 28px;
+            transition: all 0.3s ease;
+        }
+
+        /* LOGO BULAT BERGERAK */
+        .logo-rotating {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 0 0 4px rgba(255,0,255,0.6), 0 0 20px rgba(0,255,255,0.8);
+            animation: borderShift 3s infinite alternate, floatRotate 6s infinite ease;
+        }
+        .logo-rotating video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        @keyframes borderShift {
+            0% { box-shadow: 0 0 0 4px #ff00cc, 0 0 20px #00ffff; }
+            50% { box-shadow: 0 0 0 8px #00ffcc, 0 0 35px #ff00aa; }
+            100% { box-shadow: 0 0 0 4px #ffaa00, 0 0 25px #ff00ff; }
+        }
+        @keyframes floatRotate {
+            0% { transform: rotate(0deg) scale(1);}
+            50% { transform: rotate(5deg) scale(1.02);}
+            100% { transform: rotate(-5deg) scale(1);}
+        }
+
+        /* TITLE MELECH & ZOMBIE EFFECT */
+        .zombie-melt {
+            font-size: 2.4rem;
+            font-weight: 900;
+            text-align: right;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #aaff33, #ff6633, #ff33aa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 5px #00ff99, 0 0 12px #ff00aa;
+            animation: meltShake 0.8s infinite alternate, zombieGlitch 0.3s infinite;
+            white-space: nowrap;
+            width: 100%;
+            overflow-x: auto;
+            font-family: 'Impact', 'Arial Black', monospace;
+        }
+        @keyframes meltShake {
+            0% { transform: skewX(0deg) translateY(0px); letter-spacing: 2px; text-shadow: 2px 2px 0 #00ff99;}
+            100% { transform: skewX(3deg) translateY(2px); letter-spacing: 5px; text-shadow: -1px -1px 0 #ff00cc;}
+        }
+        @keyframes zombieGlitch {
+            0% { opacity: 1; }
+            95% { opacity: 1; }
+            96% { opacity: 0.3; text-shadow: 4px 0 red; }
+            100% { opacity: 1; }
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+            position: relative;
+        }
+        label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+        input, .fake-input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(0,0,0,0.65);
+            border: 1px solid #44ffaa;
+            border-radius: 60px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.2s;
+        }
+        input:focus {
+            border-color: #ff33ee;
+            box-shadow: 0 0 10px #ff44ee;
+        }
+        .error-border {
+            border-color: #ff3333 !important;
+            background: rgba(255,0,0,0.2);
+            box-shadow: 0 0 8px red;
+        }
+        .warning-text {
+            color: #ff6666;
+            font-size: 0.75rem;
+            margin-top: 5px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        button {
+            background: linear-gradient(95deg, #ff3366, #aa22ff);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: white;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 8px;
+            box-shadow: 0 5px 0 #4a0072;
+        }
+        button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #4a0072;
+        }
+
+        .two-buttons {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .two-buttons button {
+            margin-top: 0;
+            background: #1e2a3a;
+            box-shadow: none;
+        }
+        .two-buttons button:active {
+            transform: scale(0.97);
+        }
+
+        .notif-toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #111a22dd;
+            backdrop-filter: blur(15px);
+            border-left: 5px solid #0ff;
+            padding: 12px 20px;
+            border-radius: 16px;
+            font-weight: bold;
+            z-index: 999;
+            box-shadow: 0 5px 20px black;
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
+            max-width: 280px;
+        }
+        .notif-toast.show {
+            transform: translateX(0%);
+        }
+
+        /* LOADING SCREEN FULL */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: black;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 0.4s;
+        }
+        .loading-vid {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            filter: brightness(0.5);
+        }
+        .loading-content {
+            background: rgba(0,0,0,0.7);
+            padding: 30px;
+            border-radius: 50px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        .btn-skip {
+            background: #ff8800;
+            margin-top: 30px;
+            width: auto;
+            padding: 10px 35px;
+            font-size: 1rem;
+        }
+        /* menu utama */
+        .menu-main {
+            display: block;
+        }
+        .hidden {
+            display: none;
+        }
+        .emoji-deco {
+            font-size: 1.3rem;
+            margin-right: 8px;
+        }
+        .sound-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 200;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(8px);
+            border-radius: 60px;
+            padding: 10px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            border: 1px solid cyan;
+        }
+        @media (max-width: 550px) {
+            .glass-card { padding: 20px; }
+            .zombie-melt { font-size: 1.7rem; white-space: normal; text-align: center; }
+        }
+        .select-option {
+            background: #000000aa;
+            padding: 12px;
+            border-radius: 40px;
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+        }
+        .option-btn {
+            background: #222;
+            padding: 8px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .option-btn.selected {
+            background: #3b82f6;
+            box-shadow: 0 0 12px blue;
+        }
+    </style>
+</head>
+<body>
+
+<!-- BACKGROUND VIDEO UTAMA -->
+<video class="bg-video" id="bgvid" autoplay loop muted playsinline>
+    <source src="https://files.catbox.moe/mp0920.mp4" type="video/mp4">
+</video>
+
+<!-- MUSIK SOUND RIMEX (hidden audio) -->
+<audio id="rimexAudio" loop preload="auto">
+    <source src="https://files.catbox.moe/vi9hfr.mp4" type="audio/mpeg">
+</audio>
+
+<!-- SOUND BUTTON -->
+<div class="sound-btn" id="soundToggleBtn">
+    <span>🔊 RIMEX</span>
+    <span id="soundStatusIcon">🔴</span>
+    <span id="soundStatusText">OFF</span>
+</div>
+
+<!-- NOTIF TOAST -->
+<div id="toastMsg" class="notif-toast">⚠️ Notifikasi</div>
+
+<!-- LOADING SCREEN (awal hidden) -->
+<div id="loadingOverlay" class="loading-screen hidden">
+    <video class="loading-vid" autoplay loop muted playsinline>
+        <source src="https://files.catbox.moe/mp0920.mp4" type="video/mp4">
+    </video>
+    <div class="loading-content">
+        <h2 style="color:#0ff;">⚡ LOADING EXPLOIT ⚡</h2>
+        <div class="spinner" style="font-size:3rem;">🌀</div>
+        <button id="skipLoadingBtn" class="btn-skip">LEWATI ⏩</button>
+    </div>
+</div>
+
+<!-- ========== HALAMAN LOGIN (awal) ========== -->
+<div id="loginPage" class="container">
+    <div class="glass-card">
+        <div class="logo-rotating">
+            <video autoplay loop muted playsinline>
+                <source src="https://files.catbox.moe/8izoc1.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="zombie-melt">V-HACK VIP</div>
+        <div class="form-group">
+            <label>👤 USERNAME : MEMBERVIP ONLY</label>
+            <input type="text" id="loginUsername" placeholder="MEMBERVIP ONLY">
+            <div id="userWarning" class="warning-text hidden">⚠️ Username wajib diisi!</div>
+        </div>
+        <div class="form-group">
+            <label>🔒 PASSWORD : OLAN123</label>
+            <input type="password" id="loginPassword" placeholder="OLAN123">
+            <div id="passWarning" class="warning-text hidden">⚠️ Password wajib diisi!</div>
+        </div>
+        <button id="loginBtn">🚀 LANJUT 🚀</button>
+    </div>
+</div>
+
+<!-- ========== HALAMAN MENU UTAMA ========== -->
+<div id="mainMenuPage" class="container hidden">
+    <div class="glass-card" style="max-width: 650px;">
+        <!-- logo 16:9 -->
+        <div style="width:100%; aspect-ratio:16/9; border-radius: 28px; overflow: hidden; margin-bottom: 20px; box-shadow: 0 0 15px cyan;">
+            <video autoplay loop muted playsinline style="width:100%; height:100%; object-fit: cover;">
+                <source src="https://files.catbox.moe/8izoc1.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="zombie-melt" style="text-align:center; margin-bottom: 20px;">V-HACK VIP 🧟‍♂️💀</div>
+        
+        <!-- GMAIL -->
+        <div class="form-group">
+            <label>📧 MASUKAN GMAIL <span class="emoji-deco">📬</span></label>
+            <input type="email" id="gmailInput" placeholder="contoh : Olansze43@gmail.com">
+            <div id="gmailWarn" class="warning-text hidden">⚠️ MASUKAN EMAIL TERLEBIH DAHULU</div>
+        </div>
+        <!-- PASSWORD -->
+        <div class="form-group">
+            <label>🔐 MASUKAN PASSWORD <span class="emoji-deco">🔑</span></label>
+            <input type="password" id="passInput" placeholder="×××××">
+            <div id="passWarnMain" class="warning-text hidden">⚠️ MASUKAN PASSWORD TERLEBIH DAHULU</div>
+        </div>
+        <!-- IP KORBAN -->
+        <div class="form-group">
+            <label>🌐 MASUKAN IP KORBAN <span class="emoji-deco">🖥️</span></label>
+            <input id="ipInput" placeholder="contoh : 192.168.1.1">
+            <div id="ipWarn" class="warning-text hidden">⚠️ MASUKAN IP TERLEBIH DAHULU</div>
+        </div>
+        <!-- KOTA KORBAN + random 2 angka -->
+        <div class="form-group">
+            <label>🏙️ MASUKAN KOTA KORBAN <span class="emoji-deco">🏘️</span></label>
+            <input id="cityInput" placeholder="contoh : Badung">
+            <div id="cityWarn" class="warning-text hidden">⚠️ MASUKAN KOTA TERLEBIH DAHULU</div>
+        </div>
+        <!-- Tombol pilihan GOOGLE / FACEBOOK -->
+        <label>🎯 PILIH PLATFORM :</label>
+        <div class="select-option" id="platformGroup">
+            <div class="option-btn" data-platform="google">🐙 GOGGLE</div>
+            <div class="option-btn" data-platform="facebook">📘 FACEBOOK</div>
+        </div>
+        <!-- NEGARA -->
+        <div class="form-group">
+            <label>🌍 MASUKAN NEGARA <span class="emoji-deco">🗺️</span></label>
+            <input id="countryInput" placeholder="contoh : Indonesian">
+            <div id="countryWarn" class="warning-text hidden">⚠️ MASUKAN NEGARA TARGET TERLEBIH DAHULU</div>
+        </div>
+        <!-- TOMBOL LANJUT EXECUTE -->
+        <button id="executeBtn">⚡ LANJUT ⚡</button>
+        <!-- notifikasi random setelah tekan lanjut akan muncul toast tapi harus semua field valid -->
+    </div>
+</div>
+
+<script>
+    // ---------- DOM elements ----------
+    const loginPage = document.getElementById('loginPage');
+    const mainMenuPage = document.getElementById('mainMenuPage');
+    const loadingOverlay = document.getElementById('loadingOverlay');
+    const skipBtn = document.getElementById('skipLoadingBtn');
+    const loginBtn = document.getElementById('loginBtn');
+    const loginUser = document.getElementById('loginUsername');
+    const loginPass = document.getElementById('loginPassword');
+    const userWarn = document.getElementById('userWarning');
+    const passWarn = document.getElementById('passWarning');
+
+    // Menu elements
+    const gmailInput = document.getElementById('gmailInput');
+    const passInput = document.getElementById('passInput');
+    const ipInput = document.getElementById('ipInput');
+    const cityInput = document.getElementById('cityInput');
+    const countryInput = document.getElementById('countryInput');
+    const gmailWarn = document.getElementById('gmailWarn');
+    const passWarnMain = document.getElementById('passWarnMain');
+    const ipWarn = document.getElementById('ipWarn');
+    const cityWarn = document.getElementById('cityWarn');
+    const countryWarn = document.getElementById('countryWarn');
+    const executeBtn = document.getElementById('executeBtn');
+
+    let selectedPlatform = "google"; // default
+
+    // sound variables
+    const rimexAudio = document.getElementById('rimexAudio');
+    const soundToggleBtn = document.getElementById('soundToggleBtn');
+    const soundStatusIcon = document.getElementById('soundStatusIcon');
+    const soundStatusText = document.getElementById('soundStatusText');
+    let isMusicPlaying = false;
+
+    // toast notif
+    const toastDiv = document.getElementById('toastMsg');
+
+    // ---------- Helper notifikasi ----------
+    function showToast(message, isSuccess = false) {
+        toastDiv.innerText = message;
+        toastDiv.classList.add('show');
+        setTimeout(() => {
+            toastDiv.classList.remove('show');
+        }, 2800);
+    }
+
+    // progress notifikasi untuk pilihan G/F
+    function simulateProgress(platform) {
+        let percent = 0;
+        const interval = setInterval(() => {
+            percent += Math.floor(Math.random() * 15) + 4;
+            if (percent >= 100) {
+                percent = 100;
+                clearInterval(interval);
+                showToast(`✅ SUCCEED ✅ | ${platform.toUpperCase()} exploited`, true);
+            } else {
+                showToast(`⚠️ PLEASE WAIT ⚠️ ${percent}%`, false);
+            }
+        }, 180);
+    }
+
+    // Pilihan platform
+    const platformOptions = document.querySelectorAll('.option-btn');
+    platformOptions.forEach(opt => {
+        opt.addEventListener('click', () => {
+            platformOptions.forEach(o => o.classList.remove('selected'));
+            opt.classList.add('selected');
+            selectedPlatform = opt.getAttribute('data-platform');
+            // notifikasi progress dimulai setelah memencet salah satu? sesuai permintaan: jika sudah memencet salah satu akan mengeluarkan notifikasi pojok kanan 0% -> 100%
+            simulateProgress(selectedPlatform);
+        });
+    });
+
+    // Fungsi validasi menu utama + tampilkan pesan random setelah lanjut
+    function validateMenuForm() {
+        let isValid = true;
+        const gmailVal = gmailInput.value.trim();
+        const passVal = passInput.value.trim();
+        const ipVal = ipInput.value.trim();
+        const cityVal = cityInput.value.trim();
+        const countryVal = countryInput.value.trim();
+
+        if (!gmailVal) { gmailWarn.classList.remove('hidden'); gmailInput.classList.add('error-border'); isValid = false; } else { gmailWarn.classList.add('hidden'); gmailInput.classList.remove('error-border'); }
+        if (!passVal) { passWarnMain.classList.remove('hidden'); passInput.classList.add('error-border'); isValid = false; } else { passWarnMain.classList.add('hidden'); passInput.classList.remove('error-border'); }
+        if (!ipVal) { ipWarn.classList.remove('hidden'); ipInput.classList.add('error-border'); isValid = false; } else { ipWarn.classList.add('hidden'); ipInput.classList.remove('error-border'); }
+        if (!cityVal) { cityWarn.classList.remove('hidden'); cityInput.classList.add('error-border'); isValid = false; } else { cityWarn.classList.add('hidden'); cityInput.classList.remove('error-border'); }
+        if (!countryVal) { countryWarn.classList.remove('hidden'); countryInput.classList.add('error-border'); isValid = false; } else { countryWarn.classList.add('hidden'); countryInput.classList.remove('error-border'); }
+        return isValid;
+    }
+
+    // random message array
+    const hackMessages = [
+        "⚠️ AKUN FAILED ⚠️",
+        "🗑️ AKUN TELAH DI DELATE 🗑️",
+        "🚫 AKUN TERBLOKIR 🚫",
+        "❌ AKUN TIDAK TERSEDIA ❌",
+        "✅ AKUN SUCCESSFULLY BREAKED ✅"
+    ];
+
+    executeBtn.addEventListener('click', () => {
+        if (validateMenuForm()) {
+            // semua terisi, muncul notifikasi random dari daftar
+            const randomMsg = hackMessages[Math.floor(Math.random() * hackMessages.length)];
+            showToast(randomMsg, randomMsg.includes("SUCCESSFULLY"));
+            // efek tambahan: sedikit getar jika ingin (opsional)
+        } else {
+            showToast("⚠️ LENGKAPI SEMUA FORMULIR MERAH ⚠️", false);
+        }
+    });
+
+    // ---------- LOGIC LOGIN ----------
+    function showLoadingAndGoToMenu() {
+        // show loading overlay
+        loadingOverlay.classList.remove('hidden');
+        // play music tetap bisa, skip loading tersedia
+        // ketika loading muncul, user bisa klik lewati untuk cepat ke menu utama
+        skipBtn.onclick = () => {
+            loadingOverlay.classList.add('hidden');
+            // Tampilkan menu utama
+            loginPage.classList.add('hidden');
+            mainMenuPage.classList.remove('hidden');
+        };
+        // Opsional, jika tidak skip, otomatis setelah 4 detik hilang (agar tidak terjebak)
+        setTimeout(() => {
+            if (!loadingOverlay.classList.contains('hidden')) {
+                loadingOverlay.classList.add('hidden');
+                loginPage.classList.add('hidden');
+                mainMenuPage.classList.remove('hidden');
+            }
+        }, 4000);
+    }
+
+    loginBtn.addEventListener('click', () => {
+        let userValid = true;
+        let passValid = true;
+        const username = loginUser.value.trim();
+        const password = loginPass.value.trim();
+
+        if (username !== "MEMBERVIP ONLY") {
+            userValid = false;
+            userWarn.classList.remove('hidden');
+            loginUser.classList.add('error-border');
+        } else {
+            userWarn.classList.add('hidden');
+            loginUser.classList.remove('error-border');
+        }
+        if (password !== "OLAN123") {
+            passValid = false;
+            passWarn.classList.remove('hidden');
+            loginPass.classList.add('error-border');
+        } else {
+            passWarn.classList.add('hidden');
+            loginPass.classList.remove('error-border');
+        }
+        if (userValid && passValid) {
+            // loading screen + muncul tombol lewati, kemudian menu utama
+            showLoadingAndGoToMenu();
+        } else {
+            showToast("⚠️ USERNAME/PASSWORD SALAH! WAJIB SESUAI ⚠️", false);
+        }
+    });
+
+    // ---- SOUND RIMEX toggle ----
+    function toggleMusic() {
+        if (isMusicPlaying) {
+            rimexAudio.pause();
+            isMusicPlaying = false;
+            soundStatusIcon.innerText = "🔴";
+            soundStatusText.innerText = "OFF";
+            showToast("🔴 MUSIC SUCCESSFULLY TURNED OFF 🔴", false);
+        } else {
+            rimexAudio.play().catch(e => console.log("Audio play error:", e));
+            isMusicPlaying = true;
+            soundStatusIcon.innerText = "🟢";
+            soundStatusText.innerText = "ON";
+            showToast("🟢 MUSIC SUCCESSFULLY ACTIVATED 🟢", true);
+        }
+    }
+    soundToggleBtn.addEventListener('click', toggleMusic);
+    // agar musik bisa autoplay? Tidak autoplay karena kebijakan browser. user harus klik sound dulu.
+    
+    // Gaya tambahan untuk random kota + dua angka (tampilan placeholder)
+    // kita tambahkan contoh peringatan interaktif untuk kota tapi tidak merusak validasi karena hanya contoh.
+    cityInput.addEventListener('blur', function() {
+        let val = cityInput.value.trim();
+        if (val !== "") {
+            let randomNum = Math.floor(Math.random() * 90) + 10;
+            cityInput.value = val + " " + randomNum;
+        }
+    });
+    // tapi biarkan user bisa edit, namun jika dikosongkan validasi tetap jalan.
+    // sesuai permintaan "contoh : Badung [dua angka secara acak]" secara otomatis menambah angka random ketika blur.
+    // Untuk menjaga agar user tidak kehilangan data, kita lakukan saat blur jika belum ada angka.
+    function addRandomCitySuffix() {
+        let raw = cityInput.value.trim();
+        if (raw && !/\d+$/.test(raw)) {
+            let rand = Math.floor(Math.random() * 90) + 10;
+            cityInput.value = raw + " " + rand;
+        }
+    }
+    cityInput.addEventListener('blur', addRandomCitySuffix);
+    // juga jangan override jika sudah diisi manual
+    
+    // styling siap, juga auto video background play
+    // pastikan video background selalu muter
+    const bgVid = document.getElementById('bgvid');
+    if(bgVid) bgVid.playbackRate = 1.0;
+    
+    // Terkait dengan "logo web menu utama 16:9 lebar tidak mengecil"
+    // sudah menggunakan aspect-ratio
+    
+    // Private access (hanya bisa akses dengan benar) optional
+    
+    // Loading awal hidden, sembunyikan semua error awal
+    // preload city random on first?
+    
+    // Tambahan: Pastikan platform default selected style
+    document.querySelector('.option-btn[data-platform="google"]').classList.add('selected');
+    
+    // disable right click sedikit efek private
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    
+    // efek animasi wajib
+    console.log("V-HACK VIP READY - ZOMBIE THEME");
+    
+    // FIX: ketika tekan Lanjut di menu utama jika ada field kosong maka tidak memunculkan notif random, hanya peringatan
+    // dan juga perlu reset form jika sudah sukses notif
+    
+    // Handle re-login? Tidak diperlukan, namun siap
+    // Jika ingin keluar bisa refresh
+</script>
+</body>
+</html>
+```
